@@ -177,6 +177,27 @@ describe('TransactionsService', () => {
       const result = await service.history('user-id');
 
       expect(result).toEqual(history);
+      expect(mockPrisma.transaction.findMany).toHaveBeenCalledWith({
+        where: { OR: [{ fromUserId: 'user-id' }, { toUserId: 'user-id' }] },
+        orderBy: { createdAt: 'desc' },
+        take: 50,
+        include: expect.any(Object),
+      });
+    });
+
+    it('should return all transactions for admin', async () => {
+      const transactions = [{ id: 'tx-id' }];
+      mockPrisma.transaction.findMany.mockResolvedValue(transactions as any);
+
+      const result = await service.history('admin-id', 'ADMIN');
+
+      expect(result).toEqual(transactions);
+      expect(mockPrisma.transaction.findMany).toHaveBeenCalledWith({
+        where: {},
+        orderBy: { createdAt: 'desc' },
+        take: 50,
+        include: expect.any(Object),
+      });
     });
   });
 

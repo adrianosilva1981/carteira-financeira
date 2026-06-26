@@ -33,8 +33,8 @@ export class TransactionsController {
   }
 
   @Get('history')
-  history(@CurrentUser() userId: string) {
-    return this.service.history(userId);
+  history(@CurrentUser() userId: string, @CurrentUser('role') role?: string) {
+    return this.service.history(userId, role);
   }
 
   // Apenas administradores: lista todas as transações dos clientes.

@@ -139,11 +139,11 @@ export class TransactionsService {
     return result;
   }
 
-  async history(userId: string) {
+  async history(userId: string, role?: string) {
+    const isAdmin = role === 'ADMIN';
+    const where = isAdmin ? {} : { OR: [{ fromUserId: userId }, { toUserId: userId }] };
     const history = await this.prisma.transaction.findMany({
-      where: {
-        OR: [{ fromUserId: userId }, { toUserId: userId }],
-      },
+      where,
       orderBy: { createdAt: 'desc' },
       take: 50,
       include: {
