@@ -1,0 +1,101 @@
+@import 'materialize-css/dist/css/materialize.min.css';
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+:root {
+  --bg-dark: #121212;
+  --surface: #1e1e1e;
+  --surface-light: #2d2d2d;
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --accent: #4fc3f7;
+  --accent-dark: #0288d1;
+  --success: #81c784;
+  --danger: #e57373;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'Roboto', sans-serif;
+}
+
+nav {
+  background-color: var(--surface) !important;
+  border-bottom: 1px solid var(--surface-light);
+}
+
+nav .brand-logo {
+  color: var(--accent) !important;
+}
+
+a {
+  color: var(--accent);
+}
+
+.card {
+  background-color: var(--surface) !important;
+  border-radius: 8px;
+}
+
+.card .card-content {
+  background-color: var(--surface) !important;
+  border-radius: 0 0 8px 8px;
+}
+
+.card .card-actions,
+.card .card-action,
+.card.small .card-action,
+.card.medium .card-action,
+.card.large .card-action {
+  background-color: var(--surface) !important;
+  border-radius: 0 0 8px 8px !important;
+}
+
+.card .card-title {
+  color: var(--text-primary) !important;
+}
+
+.btn, .btn-large {
+  background-color: var(--accent-dark);
+  border-radius: 4px;
+  text-transform: none;
+}
+
+.btn:hover, .btn-large:hover {
+  background-color: var(--accent);
+}
+
+.input-field input[type=text]:focus + label,
+.input-field input[type=email]:focus + label,
+.input-field input[type=password]:focus + label {
+  color: var(--accent) !important;
+}
+
+.input-field input[type=text]:focus,
+.input-field input[type=email]:focus,
+.input-field input[type=password]:focus {
+  border-bottom: 1px solid var(--accent) !important;
+  box-shadow: 0 1px 0 0 var(--accent) !important;
+}
+
+.input-field input,
+.input-field label {
+  color: var(--text-primary);
+}
+
+.input-field input::placeholder {
+  color: var(--text-secondary);
+}
+
+table.highlight > tbody > tr:hover {
+  background-color: var(--surface-light);
+}
+
+.sidenav-trigger {
+  display: none !important;
+}
+@media (max-width: 992px) {
+  .sidenav-trigger {
+    display: inline-block !important;
+  }
+}

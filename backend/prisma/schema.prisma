@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                     String    @id @default(uuid())
+  name                   String
+  email                  String    @unique
+  passwordHash           String
+  role                   String    @default("CLIENT")
+  emailVerified          Boolean   @default(false)
+  balance                Int       @default(0)
+  verificationToken      String?
+  verificationTokenExpires DateTime?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  refreshTokens RefreshToken[]
+  fromTransactions Transaction[] @relation("TransactionFromUser")
+  toTransactions   Transaction[] @relation("TransactionToUser")
+}
+
+model Transaction {
+  id           String      @id @default(uuid())
+  fromUserId   String?
+  toUserId     String?
+  amount       Int
+  type         String
+  status       String      @default("COMPLETED")
+  referenceId  String?
+  description  String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  fromUser User? @relation("TransactionFromUser", fields: [fromUserId], references: [id])
+  toUser   User? @relation("TransactionToUser", fields: [toUserId], references: [id])
+
+  reference Transaction? @relation("TransactionReference", fields: [referenceId], references: [id])
+  reversals Transaction[] @relation("TransactionReference")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String
+  tokenHash String
+  expiresAt DateTime
+  revoked   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([tokenHash])
+}

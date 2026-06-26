@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.next/
+out/
+
+# Environment files
+.env
+.env.*.local
+
+# Prisma
+/generated/prisma
+
+# TypeScript build info
+*.tsbuildinfo
