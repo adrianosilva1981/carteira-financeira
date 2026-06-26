@@ -37,6 +37,22 @@ npm run dev
 
 O front roda em `http://localhost:3000`.
 
+## Testes
+
+### Backend (NestJS + Jest)
+
+```bash
+cd backend
+npm test
+```
+
+### Frontend (Next.js + Jest + React Testing Library)
+
+```bash
+cd frontend
+npm test
+```
+
 ## Banco de dados
 
 O projeto usa SQLite via Prisma para persistência local, ideal para demonstrações e testes. O arquivo do banco é criado automaticamente em `backend/prisma/dev.db`.
